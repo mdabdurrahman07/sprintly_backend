@@ -33,5 +33,8 @@ export const config =  {
 	bkash_callback_url: process.env.BKASH_CALLBACK_URL!,
 	admin_name: process.env.ADMIN_NAME,
 	admin_email: process.env.ADMIN_EMAIL,
-	admin_password: process.env.ADMIN_PASS
+	admin_password: process.env.ADMIN_PASS,
+	openrouter_api_key: process.env.OPENROUTER_API_KEY as string,
+	local_embeddings: process.env.LOCAL_EMBEDDINGS as string,
+	remote_embeddings: process.env.REMOTE_MODEL as string
 }

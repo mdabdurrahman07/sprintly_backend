@@ -18,6 +18,9 @@
     "test": "node --import tsx --test src/app/modules/auth/auth.cookies.test.ts"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@langchain/core": "^1.5.5",
+    "@langchain/openai": "^1.8.8",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
     "@types/cookie-parser": "^1.4.10",

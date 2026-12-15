@@ -1,0 +1,14 @@
+model KnowledgeChunk {
+  id         String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  source     String
+  chunkIndex Int
+  content    String
+  embedModel String
+  // No fixed dimension: OpenRouter (2048) and local (384) vectors share the table.
+  // Every query filters on embedModel, so the two are never compared.
+  embedding  Unsupported("vector")
+  createdAt  DateTime              @default(now())
+
+  @@unique([embedModel, source, chunkIndex])
+  @@map("knowledge_chunks")
+}
