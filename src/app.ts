@@ -14,6 +14,7 @@ import { paymentRoutes } from "./app/modules/payment/payment.route";
 import { planRoutes } from "./app/modules/plan/plan.router";
 import { projectRouter } from "./app/modules/project/project.route";
 import { adminRoutes } from "./app/modules/admin/admin.route";
+import { chatRouter } from "./app/modules/chat/chat.route";
 const app: Application = express();
 const configuredFrontendOrigin = config.frontend_url
   ? new URL(config.frontend_url).origin
@@ -46,6 +47,7 @@ app.use("/sprintly/api/v1/comments", commentRoute);
 app.use("/sprintly/api/v1/payment", paymentRoutes);
 app.use("/sprintly/api/v1/plan", planRoutes);
 app.use("/sprintly/api/v1/admin", adminRoutes)
+app.use("/sprintly/api/v1/chat", chatRouter);
 
 // Basic route
 app.get("/", async (req: Request, res: Response) => {
